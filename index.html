@@ -202,8 +202,54 @@
         }
 
     </style>
+<style id="dw-repo-drawer-styles">
+/* DailyWage shared repository drawer: additive only; existing page/ad markup remains unchanged. */
+.dw-repo-menu-button { position:fixed; top:14px; left:14px; z-index:9100; width:44px; height:44px; border:1px solid rgba(255,255,255,.4); border-radius:13px; background:rgba(26,42,108,.88); color:#fff; box-shadow:0 6px 18px rgba(15,23,42,.22); font-size:23px; line-height:1; cursor:pointer; transition:transform .18s ease, background .18s ease; }
+.dw-repo-menu-button:active { transform:scale(.92); background:#1a2a6c; }
+.dw-repo-drawer-backdrop { display:none; position:fixed; inset:0; z-index:9200; background:rgba(15,23,42,.54); backdrop-filter:blur(2px); }
+.dw-repo-drawer-backdrop.show { display:block; }
+.dw-repo-drawer { position:absolute; top:0; left:0; bottom:0; width:min(330px,87vw); overflow:auto; padding:20px 14px 30px; background:#fff; box-shadow:12px 0 34px rgba(15,23,42,.25); transform:translateX(-103%); transition:transform .24s ease; }
+.dw-repo-drawer-backdrop.show .dw-repo-drawer { transform:translateX(0); }
+.dw-repo-drawer-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:18px 8px 16px; border-bottom:1px solid #e2e8f0; }
+.dw-repo-drawer-head strong { color:#1a2a6c; font-size:19px; }
+.dw-repo-drawer-close { width:36px; height:36px; border:0; border-radius:11px; background:#f1f5f9; color:#334155; font-size:23px; cursor:pointer; }
+.dw-repo-drawer-links { display:grid; gap:9px; margin-top:16px; }
+.dw-repo-drawer-link { display:flex; align-items:center; gap:12px; width:100%; padding:13px 12px; border:0; border-radius:14px; background:#f8fafc; color:#0f172a; text-decoration:none; text-align:left; font:600 14px system-ui,-apple-system,sans-serif; cursor:pointer; transition:background .18s ease, transform .18s ease; }
+.dw-repo-drawer-link:hover { background:#e0e7ff; }
+.dw-repo-drawer-link:active { transform:scale(.98); }
+.dw-repo-drawer-icon { width:30px; text-align:center; font-size:22px; }
+.dw-repo-drawer-link small { display:block; margin-top:2px; color:#64748b; font-size:10px; font-weight:500; }
+</style>
 </head>
 <body>
+    <button class="dw-repo-menu-button" type="button" aria-label="DailyWage repositories menu" title="DailyWage Menu" onclick="dwToggleRepoDrawer(true)">☰</button>
+    <div id="dwRepoDrawerBackdrop" class="dw-repo-drawer-backdrop" role="presentation" onclick="dwHandleRepoBackdrop(event)">
+        <aside class="dw-repo-drawer" role="dialog" aria-modal="true" aria-label="DailyWage Repositories">
+            <div class="dw-repo-drawer-head"><strong>📂 DailyWage</strong><button class="dw-repo-drawer-close" type="button" aria-label="Close" onclick="dwToggleRepoDrawer(false)">×</button></div>
+            <nav class="dw-repo-drawer-links"><a class="dw-repo-drawer-link" href="https://daily-y-app.github.io/Dailywage-/"><span class="dw-repo-drawer-icon">🏠</span><span>Home<small>Dailywage-</small></span></a>
+<a class="dw-repo-drawer-link" href="https://daily-y-app.github.io/Apk-download/"><span class="dw-repo-drawer-icon">📥</span><span>Apk-download<small>Apk-download</small></span></a>
+<a class="dw-repo-drawer-link" href="https://daily-y-app.github.io/Privacy-Policy-mynote/"><span class="dw-repo-drawer-icon">🔐</span><span>Privacy Policy<small>Privacy-Policy-mynote</small></span></a>
+<a class="dw-repo-drawer-link" href="https://daily-y-app.github.io/Calender-dailywage-/"><span class="dw-repo-drawer-icon">🗓️</span><span>Calender<small>Calender-dailywage-</small></span></a>
+<a class="dw-repo-drawer-link" href="https://daily-y-app.github.io/Dailywage-Share/"><span class="dw-repo-drawer-icon">📨</span><span>Dailywage Share<small>Dailywage-Share</small></span></a>
+<a class="dw-repo-drawer-link" href="https://daily-y-app.github.io/Web-AppServices/"><span class="dw-repo-drawer-icon">🧰</span><span>Web App Services<small>Web-AppServices</small></span></a>
+<a class="dw-repo-drawer-link" href="https://daily-y-app.github.io/Premium-All-in-One/"><span class="dw-repo-drawer-icon">⭐</span><span>APK Store<small>Premium-All-in-One</small></span></a>
+<a class="dw-repo-drawer-link" href="https://daily-y-app.github.io/Battle-wage/"><span class="dw-repo-drawer-icon">🎮</span><span>Battle wage<small>Battle-wage</small></span></a>
+            </nav>
+        </aside>
+    </div>
+    <script>
+      function dwToggleRepoDrawer(open) {
+        const el = document.getElementById('dwRepoDrawerBackdrop');
+        if (!el) return;
+        el.classList.toggle('show', !!open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      function dwHandleRepoBackdrop(event) {
+        if (event.target && event.target.id === 'dwRepoDrawerBackdrop') dwToggleRepoDrawer(false);
+      }
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') dwToggleRepoDrawer(false); });
+    </script>
+
     <script type='text/javascript' src='https://pl28344759.effectivegatecpm.com/eb/25/40/eb25401554277dcd898bb0414f0023b0.js'></script>
 
 <div class="container">
